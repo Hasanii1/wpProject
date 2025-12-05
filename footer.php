@@ -14,20 +14,42 @@
             <div class="footer-section">
                 <h4><?php _e('Destinations', 'tourism-explorer'); ?></h4>
                 <ul>
-                    <li><a href="#">Mountains</a></li>
-                    <li><a href="#">Beaches</a></li>
-                    <li><a href="#">Cities</a></li>
-                    <li><a href="#">Resorts</a></li>
+                    <?php
+                        $args = array(
+                            'post_type' => 'post',
+                            'posts_per_page' => 5
+                        );
+                        $destinations = new WP_Query($args);
+                        
+                        if ($destinations->have_posts()) {
+                            while ($destinations->have_posts()) {
+                                $destinations->the_post();
+                                echo '<li><a href="' . get_permalink() . '">' . get_the_title() . '</a></li>';
+                            }
+                            wp_reset_postdata();
+                        }
+                    ?>
                 </ul>
             </div>
             
             <div class="footer-section">
                 <h4><?php _e('Quick Links', 'tourism-explorer'); ?></h4>
                 <ul>
-                    <li><a href="#">About Us</a></li>
-                    <li><a href="#">Contact</a></li>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms</a></li>
+                    <?php
+                        wp_nav_menu(array(
+                            'theme_location' => 'primary',
+                            'fallback_cb' => function() {
+                                echo '<li><a href="#">About Us</a></li>';
+                                echo '<li><a href="#">Contact</a></li>';
+                                echo '<li><a href="#">Privacy Policy</a></li>';
+                                echo '<li><a href="#">Terms</a></li>';
+                            },
+                            'container' => false,
+                            'items_wrap' => '%3$s',
+                            'link_before' => '<li>',
+                            'link_after' => '</li>'
+                        ));
+                    ?>
                 </ul>
             </div>
             
